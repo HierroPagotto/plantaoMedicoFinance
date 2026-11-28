@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, Mail, Lock, CheckCircle, ArrowLeft } from 'lucide-react';
 import { api } from '@/lib/api';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 import { Link } from 'react-router-dom';
 
 type Step = 'request' | 'verify' | 'change' | 'success';
@@ -91,11 +92,11 @@ export default function PasswordReset() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 p-4">
+        <div className="min-h-screen flex items-center justify-center bg-background p-4">
             <Card className="w-full max-w-md">
-                <CardHeader className="text-center">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
-                        <Lock className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                <CardHeader className="text-center"><Link to="/" className="mx-auto mb-5" aria-label="MedSinc — início"><BrandLogo /></Link>
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
+                        <Lock className="h-6 w-6 text-primary" />
                     </div>
                     <CardTitle className="text-2xl font-bold">Recuperar Senha</CardTitle>
                     <CardDescription>
@@ -108,16 +109,16 @@ export default function PasswordReset() {
                 
                 <CardContent>
                     {error && (
-                        <Alert className="mb-4 border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-950">
-                            <AlertDescription className="text-red-800 dark:text-red-200">
+                        <Alert className="mb-4 border-destructive/20 bg-destructive/5">
+                            <AlertDescription className="text-destructive">
                                 {error}
                             </AlertDescription>
                         </Alert>
                     )}
                     
                     {success && (
-                        <Alert className="mb-4 border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-950">
-                            <AlertDescription className="text-green-800 dark:text-green-200">
+                        <Alert className="mb-4 border-success/20 bg-success-soft">
+                            <AlertDescription className="text-success">
                                 {success}
                             </AlertDescription>
                         </Alert>
@@ -223,10 +224,10 @@ export default function PasswordReset() {
                     {/* Success Step */}
                     {step === 'success' && (
                         <div className="text-center space-y-4">
-                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
-                                <CheckCircle className="h-8 w-8 text-green-600 dark:text-green-400" />
+                            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-soft">
+                                <CheckCircle className="h-8 w-8 text-success" />
                             </div>
-                            <p className="text-green-600 dark:text-green-400 font-medium">
+                            <p className="text-success font-medium">
                                 Sua senha foi alterada com sucesso!
                             </p>
                             <Button asChild className="w-full">
@@ -241,7 +242,7 @@ export default function PasswordReset() {
                             <Button
                                 variant="ghost"
                                 onClick={resetForm}
-                                className="text-sm text-gray-600 dark:text-gray-400"
+                                className="text-sm text-muted-foreground"
                             >
                                 <ArrowLeft className="mr-2 h-4 w-4" />
                                 Voltar ao início
@@ -251,7 +252,7 @@ export default function PasswordReset() {
 
                     {step === 'request' && (
                         <div className="mt-4 text-center">
-                            <Button variant="ghost" asChild className="text-sm text-gray-600 dark:text-gray-400">
+                            <Button variant="ghost" asChild className="text-sm text-muted-foreground">
                                 <Link to="/login">
                                     <ArrowLeft className="mr-2 h-4 w-4" />
                                     Voltar ao Login

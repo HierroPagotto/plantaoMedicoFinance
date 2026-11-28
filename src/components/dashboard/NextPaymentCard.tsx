@@ -53,7 +53,7 @@ export function NextPaymentCard({ shifts }: any) {
   }
 
   return (
-    <Card className="h-full">
+    <Card className="h-full shadow-none">
       <CardHeader>
         <CardTitle className="text-base">Próximos pagamentos</CardTitle>
       </CardHeader>
@@ -66,18 +66,18 @@ export function NextPaymentCard({ shifts }: any) {
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center justify-center rounded-full bg-blue-50 text-medical-blue p-2">
+                  <span className="inline-flex items-center justify-center rounded-full bg-secondary text-primary p-2">
                     <BadgeCheck className="h-4 w-4" />
                   </span>
-                  <span className="text-lg font-bold text-medical-blue">R$ {payment.value}</span>
+                  <span className="text-lg font-bold text-primary">R$ {payment.value}</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Calendar className="h-4 w-4 text-medical-blue" />
+                  <Calendar className="h-4 w-4 text-primary" />
                   <span>{formatMonthDate(payment.paymentDate)}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2 text-sm mt-1">
-                <Hospital className="h-4 w-4 text-medical-blue" />
+                <Hospital className="h-4 w-4 text-primary" />
                 <span className="font-medium">{payment.hospital?.name || 'Hospital'}</span>
               </div>
             </div>

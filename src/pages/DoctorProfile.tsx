@@ -150,9 +150,9 @@ export default function DoctorProfile() {
 
   return (
     <AppShell>
-      <div className="container mx-auto py-6 print-container">
-        <div className="flex items-center justify-between mb-6 print-hide">
-          <h1 className="text-2xl font-bold">Perfil Médico</h1>
+      <div className="mx-auto print-container">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-7 print-hide">
+          <div><p className="mb-2 text-[11px] text-primary">MINHA CARREIRA</p><h1 className="text-3xl font-bold">Meu perfil</h1></div>
           <div className="flex gap-2">
             <PrintButton />
             <Button asChild variant="outline">
@@ -164,14 +164,14 @@ export default function DoctorProfile() {
           </div>
         </div>
         
-        <Card className="mb-6">
+        <section className="mb-8 border-y border-border bg-card py-6">
           <CardContent className="p-6">
             <div className="flex flex-col md:flex-row gap-6 items-center md:items-start">
-              <Avatar className="w-32 h-32 border-2 border-primary">
+              <Avatar className="w-24 h-24 border-4 border-secondary">
                 {doctor.photo_url ? (
                   <AvatarImage src={doctor.photo_url} alt={doctor.name} />
                 ) : (
-                  <AvatarFallback className="text-2xl">
+                  <AvatarFallback className="bg-secondary text-primary text-2xl">
                     {doctor.name
                       .split(" ")
                       .slice(0, 2)
@@ -190,7 +190,7 @@ export default function DoctorProfile() {
                     {formatCouncilDisplay(doctor) || "Conselho não informado"}
                   </Badge>
                 </div>
-                <div className="flex flex-col md:flex-row gap-4 mt-4 text-muted-foreground">
+                <div className="flex flex-col md:flex-row flex-wrap gap-4 mt-4 text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <MapPin size={16} />
                     <span>
@@ -203,24 +203,24 @@ export default function DoctorProfile() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Mail size={16} />
-                    <span>{doctor.email}</span>
+                    <span className="break-all">{doctor.email}</span>
                   </div>
                 </div>
               </div>
             </div>
           </CardContent>
-        </Card>
+        </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
           <div className="space-y-6">
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <Briefcase className="h-5 w-5" />
                   Área de Atuação
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 px-0 text-sm">
                 <div>
                   <h3 className="font-medium mb-2">Especialidade principal</h3>
                   <p>{doctor.main_specialty}</p>
@@ -248,41 +248,41 @@ export default function DoctorProfile() {
                   </div>
                 </div>
               </CardContent>
-            </Card>
+            </section>
 
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <Award className="h-5 w-5" />
                   Certificações
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-0 text-sm">
                 <div className="grid grid-cols-2 gap-2">
                   <div className="flex items-center gap-2">
                     <div
-                      className={`w-3 h-3 rounded-full ${doctor.acls ? "bg-green-500" : "bg-gray-300"
+                      className={`w-3 h-3 rounded-full ${doctor.acls ? "bg-success" : "bg-muted"
                         }`}
                     />
                     <span>ACLS</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div
-                      className={`w-3 h-3 rounded-full ${doctor.bls ? "bg-green-500" : "bg-gray-300"
+                      className={`w-3 h-3 rounded-full ${doctor.bls ? "bg-success" : "bg-muted"
                         }`}
                     />
                     <span>BLS</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div
-                      className={`w-3 h-3 rounded-full ${doctor.atls ? "bg-green-500" : "bg-gray-300"
+                      className={`w-3 h-3 rounded-full ${doctor.atls ? "bg-success" : "bg-muted"
                         }`}
                     />
                     <span>ATLS</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div
-                      className={`w-3 h-3 rounded-full ${doctor.pals ? "bg-green-500" : "bg-gray-300"
+                      className={`w-3 h-3 rounded-full ${doctor.pals ? "bg-success" : "bg-muted"
                         }`}
                     />
                     <span>PALS</span>
@@ -296,34 +296,34 @@ export default function DoctorProfile() {
                   </div>
                 )}
               </CardContent>
-            </Card>
+            </section>
 
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <Star className="h-5 w-5" />
                   Diferenciais
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-0 text-sm">
                 <ul className="space-y-2">
                   <li className="flex items-center gap-2">
                     <div
-                      className={`w-3 h-3 rounded-full ${doctor.has_driver_license ? "bg-green-500" : "bg-gray-300"
+                      className={`w-3 h-3 rounded-full ${doctor.has_driver_license ? "bg-success" : "bg-muted"
                         }`}
                     />
                     <span>Possui CNH</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <div
-                      className={`w-3 h-3 rounded-full ${doctor.has_ehr_experience ? "bg-green-500" : "bg-gray-300"
+                      className={`w-3 h-3 rounded-full ${doctor.has_ehr_experience ? "bg-success" : "bg-muted"
                         }`}
                     />
                     <span>Experiência com prontuário eletrônico</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <div
-                      className={`w-3 h-3 rounded-full ${doctor.provides_invoice ? "bg-green-500" : "bg-gray-300"
+                      className={`w-3 h-3 rounded-full ${doctor.provides_invoice ? "bg-success" : "bg-muted"
                         }`}
                     />
                     <span>Emite nota fiscal</span>
@@ -337,18 +337,18 @@ export default function DoctorProfile() {
                   </div>
                 )}
               </CardContent>
-            </Card>
+            </section>
           </div>
 
           <div className="space-y-6">
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <Calendar className="h-5 w-5" />
                   Disponibilidade
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 px-0 text-sm">
                 <div>
                   <h3 className="font-medium mb-2">Períodos preferenciais</h3>
                   <div className="flex flex-wrap gap-1">
@@ -387,16 +387,16 @@ export default function DoctorProfile() {
                   <p>{doctor.max_distance_km ? `${doctor.max_distance_km} km` : "Não informado"}</p>
                 </div>
               </CardContent>
-            </Card>
+            </section>
 
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <MapPin className="h-5 w-5" />
                   Local de Atuação
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 px-0 text-sm">
                 <div>
                   <h3 className="font-medium mb-1">Estado</h3>
                   <p>{getStateName(doctor.state)}</p>
@@ -417,16 +417,16 @@ export default function DoctorProfile() {
                   </div>
                 </div>
               </CardContent>
-            </Card>
+            </section>
 
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <Shield className="h-5 w-5" />
                   Formação
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 px-0 text-sm">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <h3 className="font-medium mb-1">Ano de formação</h3>
@@ -446,18 +446,18 @@ export default function DoctorProfile() {
                   </div>
                 </div>
               </CardContent>
-            </Card>
+            </section>
           </div>
 
           <div className="space-y-6">
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <Briefcase className="h-5 w-5" />
                   Experiência Profissional
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 px-0 text-sm">
                 {doctor.years_of_experience && (
                   <div>
                     <h3 className="font-medium mb-1">Anos de experiência</h3>
@@ -476,22 +476,22 @@ export default function DoctorProfile() {
                   <p className="text-muted-foreground italic">Não informado</p>
                 )}
               </CardContent>
-            </Card>
+            </section>
 
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <Info className="h-5 w-5" />
                   Status do Cadastro
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="rounded-lg bg-green-50 border border-green-200 p-4">
+              <CardContent className="space-y-4 px-0 text-sm">
+                <div className="rounded-lg bg-success-soft border border-success/20 p-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-green-500" />
-                    <span className="font-medium text-green-700">Perfil completo</span>
+                    <div className="w-3 h-3 rounded-full bg-success" />
+                    <span className="font-medium text-success">Perfil completo</span>
                   </div>
-                  <p className="mt-2 text-sm text-green-600">
+                  <p className="mt-2 text-sm text-success">
                     Seu perfil está completo e pronto para ser encontrado por hospitais e instituições.
                   </p>
                 </div>
@@ -501,23 +501,23 @@ export default function DoctorProfile() {
                   <p>Última atualização: {new Date(doctor.updated_at).toLocaleDateString()}</p>
                 </div>
               </CardContent>
-            </Card>
+            </section>
 
-            <Card>
-              <CardHeader>
+            <section className="border-t border-border pt-2">
+              <CardHeader className="px-0 py-5">
                 <CardTitle className="flex items-center gap-2">
                   <FileText className="h-5 w-5" />
                   Compartilhar Perfil
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-0 text-sm">
                 <div className="text-center">
-                  <div className="bg-white p-4 rounded-lg mx-auto w-32 h-32 flex items-center justify-center mb-4">
+                  <div className="bg-card p-3 rounded-lg mx-auto w-32 h-32 flex items-center justify-center mb-4">
                     <QRCode
                       value={profileUrl}
                       size={128}
-                      bgColor="#ffffff"
-                      fgColor="#000000"
+                      bgColor="hsl(var(--qr-background))"
+                      fgColor="hsl(var(--qr-foreground))"
                       level="Q"
                     />
                   </div>
@@ -533,13 +533,13 @@ export default function DoctorProfile() {
                   </p>
                 </div>
               </CardContent>
-            </Card>
+            </section>
           </div>
         </div>
 
         <div className="mt-6 flex justify-end">
           <Button asChild variant="outline">
-            <Link to="/dashboard">Voltar para o Dashboard</Link>
+            <Link to="/dashboard">Voltar à visão geral</Link>
           </Button>
         </div>
       </div>

@@ -1,21 +1,19 @@
 import { RegisterForm } from '@/components/auth/RegisterForm';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { BrandLogo } from '@/components/layout/BrandLogo';
+import { ArrowLeft } from 'lucide-react';
 
 const Register = () => {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0EA5E9] to-[#6EE7B7]">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="w-full max-w-md p-6"
-            >
-                <div className="bg-white/95 rounded-2xl shadow-xl p-8">
-                    <div className="text-center mb-8">
-                        <h1 className="text-3xl font-bold mb-4">MedSinc</h1>
-                        <p className="text-muted-foreground text-sm">Crie sua conta</p>
+        <div className="min-h-screen bg-background">
+            <header className="flex items-center justify-between border-b border-border bg-card px-5 py-5 md:px-10"><Link to="/" aria-label="MedSinc — início"><BrandLogo /></Link><Button variant="ghost" size="sm" asChild><Link to="/"><ArrowLeft />Voltar</Link></Button></header>
+            <main className="mx-auto w-full max-w-[460px] px-6 py-12">
+                <div>
+                    <div className="mb-8">
+                        <p className="mb-3 text-xs font-medium text-primary">SEU PRÓXIMO PASSO</p>
+                        <h1 className="text-3xl font-bold mb-3">Crie sua conta.</h1>
+                        <p className="text-muted-foreground text-sm">Bem-vindo à MedSinc.</p>
                     </div>
                     <RegisterForm />
                     <div className="mt-6 text-center">
@@ -27,7 +25,7 @@ const Register = () => {
                         </p>
                     </div>
                 </div>
-            </motion.div>
+            </main>
         </div>
     );
 };

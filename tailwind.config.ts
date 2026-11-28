@@ -20,7 +20,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Nunito', 'sans-serif'],
+				sans: ['DM Sans', 'sans-serif'],
+                display: ['Manrope', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -66,15 +67,20 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				medical: {
-					teal: '#147F7F',       // Cor teal escura do logo
-					tealLight: '#28A7A7',  // Versão mais clara do teal
-					green: '#85C17E',      // Verde médio do logo
-					greenLight: '#B4D89B', // Verde claro do logo
-					accent: '#2D8C8C',     // Para destaques
-				}
+                success: { DEFAULT: 'hsl(var(--success))', soft: 'hsl(var(--success-soft))' },
+                warning: { DEFAULT: 'hsl(var(--warning))', soft: 'hsl(var(--warning-soft))' },
+                info: { DEFAULT: 'hsl(var(--info))', soft: 'hsl(var(--info-soft))' },
+                lilac: { DEFAULT: 'hsl(var(--lilac))', soft: 'hsl(var(--lilac-soft))' },
+                chart: { 1: 'hsl(var(--chart-1))', 2: 'hsl(var(--chart-2))', 3: 'hsl(var(--chart-3))', 4: 'hsl(var(--chart-4))' },
+                medical: {
+                    teal: 'hsl(var(--primary))', tealLight: 'hsl(var(--primary))',
+                    green: 'hsl(var(--success))', greenLight: 'hsl(var(--secondary))',
+                    accent: 'hsl(var(--primary))', blue: 'hsl(var(--info))',
+                    purple: 'hsl(var(--lilac))',
+                }
 			},
-			borderRadius: {
+			boxShadow: { soft: 'var(--shadow-soft)' },
+            borderRadius: {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'

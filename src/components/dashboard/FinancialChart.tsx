@@ -12,6 +12,7 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
+import { Button } from '@/components/ui/button';
 
 const months = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
@@ -130,50 +131,50 @@ export function FinancialChart({
 
   const tabClass = (active: boolean) =>
     `px-3 py-1 rounded-md text-sm font-medium focus:outline-none transition-colors ${active
-      ? 'bg-white shadow text-black'
-      : 'text-muted-foreground hover:text-black'
+      ? 'bg-card shadow-soft text-primary'
+      : 'text-muted-foreground hover:text-foreground'
     }`;
 
   return (
-    <Card className="col-span-1 md:col-span-2">
+    <Card className="col-span-1 md:col-span-2 shadow-none">
       <CardHeader className="flex flex-row items-center justify-between pb-2 gap-2 flex-wrap">
         <CardTitle>Visão financeira</CardTitle>
         <div className="flex bg-muted rounded-md p-1 flex-wrap">
-          <button
+          <Button variant="ghost" size="sm"
             className={tabClass(chartType === 'compare')}
             onClick={() => setChartType('compare')}
             type="button"
           >
             Comparativo
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost" size="sm"
             className={tabClass(chartType === 'revenue')}
             onClick={() => setChartType('revenue')}
             type="button"
           >
             Ganhos
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost" size="sm"
             className={tabClass(chartType === 'expenses')}
             onClick={() => setChartType('expenses')}
             type="button"
           >
             Gastos
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost" size="sm"
             className={tabClass(chartType === 'shifts')}
             onClick={() => setChartType('shifts')}
             type="button"
           >
             Plantões
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost" size="sm"
             className={tabClass(chartType === 'attendances')}
             onClick={() => setChartType('attendances')}
             type="button"
           >
             Atendimentos
-          </button>
+          </Button>
         </div>
       </CardHeader>
       <CardContent className="pt-4">
@@ -183,7 +184,7 @@ export function FinancialChart({
               data={data}
               margin={{ top: 10, right: 30, left: 24, bottom: 0 }}
             >
-              <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+              <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="month" />
               <YAxis tickFormatter={formatCurrency} width={80} />
               <Tooltip
@@ -196,8 +197,8 @@ export function FinancialChart({
                   type="monotone"
                   dataKey="ganhos"
                   name="Ganhos"
-                  stroke="#6EE7B7"
-                  fill="#6ee7b720"
+                  stroke="hsl(var(--chart-1))"
+                  fill="hsl(var(--chart-1) / 0.08)"
                   strokeWidth={2}
                   activeDot={{ r: 8 }}
                 />
@@ -208,8 +209,8 @@ export function FinancialChart({
                   dataKey="ganhosPlantao"
                   name="Plantões"
                   stackId="revenue"
-                  stroke="#6EE7B7"
-                  fill="#6ee7b740"
+                  stroke="hsl(var(--chart-1))"
+                  fill="hsl(var(--chart-1) / 0.12)"
                   strokeWidth={2}
                   activeDot={{ r: 8 }}
                 />
@@ -220,8 +221,8 @@ export function FinancialChart({
                   dataKey="particulares"
                   name="Consultas particulares"
                   stackId="revenue"
-                  stroke="#3B82F6"
-                  fill="#3b82f640"
+                  stroke="hsl(var(--chart-2))"
+                  fill="hsl(var(--chart-2) / 0.12)"
                   strokeWidth={2}
                   activeDot={{ r: 8 }}
                 />
@@ -231,8 +232,8 @@ export function FinancialChart({
                   type="monotone"
                   dataKey="gastos"
                   name="Gastos"
-                  stroke="#F59E0B"
-                  fill="#f59e0b20"
+                  stroke="hsl(var(--chart-3))"
+                  fill="hsl(var(--chart-3) / 0.08)"
                   strokeWidth={2}
                   activeDot={{ r: 8 }}
                 />
@@ -247,7 +248,7 @@ export function FinancialChart({
               data={data}
               margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
             >
-              <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+              <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="month" />
               <YAxis />
               <Tooltip
@@ -258,7 +259,7 @@ export function FinancialChart({
               <Bar
                 dataKey="plantoes"
                 name="Quantidade de plantões"
-                fill="#8B5CF6"
+                fill="hsl(var(--chart-4))"
                 radius={[4, 4, 0, 0]}
               />
             </BarChart>
@@ -271,7 +272,7 @@ export function FinancialChart({
               data={data}
               margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
             >
-              <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
+              <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="month" />
               <YAxis allowDecimals={false} />
               <Tooltip
@@ -283,14 +284,14 @@ export function FinancialChart({
                 dataKey="atendimentosPlantao"
                 name="Em plantão"
                 stackId="attendances"
-                fill="#8B5CF6"
+                fill="hsl(var(--chart-4))"
                 radius={[0, 0, 0, 0]}
               />
               <Bar
                 dataKey="atendimentosParticular"
                 name="Consulta particular"
                 stackId="attendances"
-                fill="#3B82F6"
+                fill="hsl(var(--chart-2))"
                 radius={[4, 4, 0, 0]}
               />
             </BarChart>

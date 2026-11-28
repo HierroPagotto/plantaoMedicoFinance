@@ -7,6 +7,7 @@ import {
   CalendarDays,
   Settings,
 } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 import { Button } from '@/components/ui/button';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 
@@ -41,19 +42,19 @@ export function HospitalShell({ children }: HospitalShellProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
           <div className="flex items-center gap-3">
-            <Building2 className="h-6 w-6 text-teal-700" />
+            <Link to="/hospital" className="hidden border-r border-border pr-5 sm:block"><BrandLogo /></Link><Building2 className="h-6 w-6 text-primary sm:hidden" />
             <div>
-              <p className="text-sm text-slate-500">Portal Hospitalar</p>
+              <p className="text-sm text-muted-foreground">Portal Hospitalar</p>
               <p className="font-semibold">{hospitalName}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <NotificationBell variant="hospital" />
-            <span className="hidden text-sm text-slate-600 sm:inline">
+            <span className="hidden text-sm text-muted-foreground sm:inline">
               {user.name}
               {user.staff_role ? ` · ${user.staff_role}` : ''}
             </span>
@@ -74,8 +75,8 @@ export function HospitalShell({ children }: HospitalShellProps) {
                 key={link.href}
                 to={link.href}
                 className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm ${active
-                    ? 'bg-teal-700 text-white'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    ? 'bg-secondary text-primary'
+                    : 'text-muted-foreground hover:bg-muted'
                   }`}
               >
                 <Icon className="h-4 w-4" />

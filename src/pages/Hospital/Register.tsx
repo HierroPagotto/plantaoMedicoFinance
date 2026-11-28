@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/layout/BrandLogo';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -97,16 +98,17 @@ const HospitalRegister = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-10">
-      <div className="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-8">
+    <div className="min-h-screen bg-background px-4 py-10">
+      <div className="mx-auto max-w-2xl px-2 py-5 sm:px-8">
+        <Link to="/" className="mb-8 inline-flex" aria-label="MedSinc — início"><BrandLogo /></Link>
         <h1 className="mb-2 text-3xl font-semibold">Cadastrar hospital</h1>
-        <p className="mb-8 text-slate-600">
+        <p className="mb-8 text-muted-foreground">
           Crie a conta do hospital e o primeiro administrador.
         </p>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <p className="text-sm font-medium text-slate-800">Hospital</p>
+            <p className="text-sm font-medium text-foreground">Hospital</p>
             <FormField
               control={form.control}
               name="hospital_name"
@@ -203,7 +205,7 @@ const HospitalRegister = () => {
               />
             </div>
 
-            <p className="pt-4 text-sm font-medium text-slate-800">Administrador</p>
+            <p className="pt-4 text-sm font-medium text-foreground">Administrador</p>
             <FormField
               control={form.control}
               name="admin_name"
@@ -291,7 +293,7 @@ const HospitalRegister = () => {
           </form>
         </Form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           Já tem conta?{' '}
           <Button variant="link" className="p-0" asChild>
             <Link to="/login">Entrar</Link>

@@ -32,7 +32,7 @@ export function HospitalSearch({ value, onChange, onCreateNew, onSearchResults }
   const [loading, setLoading] = useState(false);
   const [showCreateOption, setShowCreateOption] = useState(false);
   const { toast } = useToast();
-  const debounceTimer = useRef<NodeJS.Timeout>();
+  const debounceTimer = useRef<ReturnType<typeof setTimeout>>();
   const initialLoad = useRef(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalHospital, setModalHospital] = useState({ name: '', address: '' });

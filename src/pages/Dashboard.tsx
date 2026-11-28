@@ -3,7 +3,7 @@ import { StatCard } from '@/components/dashboard/StatCard';
 import { FinancialChart } from '@/components/dashboard/FinancialChart';
 import { NextPaymentCard } from '@/components/dashboard/NextPaymentCard';
 import { ShiftCalendar } from '@/components/dashboard/ShiftCalendar';
-import { Calendar, Clock, DollarSign, User, Settings as SettingsIcon, Wallet } from 'lucide-react';
+import { Calendar, Clock, DollarSign, User, Settings as SettingsIcon, Wallet, Plus, Target } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -203,12 +203,12 @@ const Dashboard = () => {
 
   const progress = goal && goal.value > 0 ? Math.min(100, Math.round((stats.monthly_earnings / goal.value) * 100)) : 0;
   const missing = goal && goal.value > 0 ? Math.max(0, goal.value - stats.monthly_earnings) : 0;
-  const monthName = new Date().toLocaleString('default', { month: 'long' });
+  const monthName = new Date().toLocaleString('pt-BR', { month: 'long' });
 
   return (
     <AppShell>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">Dashboard</h1>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-7">
+        <div><p className="mb-2 text-[11px] font-medium text-primary">SEU DIA, EM ORDEM</p><h1 className="text-3xl font-bold">Visão geral</h1><p className="mt-2 text-sm text-muted-foreground">{monthName.charAt(0).toUpperCase() + monthName.slice(1)} de {new Date().getFullYear()}</p></div>
         <div className="flex gap-2">
           <Button asChild variant="outline">
             <Link to="/doctor-profile" className="flex items-center gap-2">
@@ -217,12 +217,12 @@ const Dashboard = () => {
             </Link>
           </Button>
           <Button asChild>
-            <Link to="/shifts/new">Novo plantão</Link>
+            <Link to="/shifts/new"><Plus className="h-4 w-4" />Novo plantão</Link>
           </Button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
         <StatCard
           title="Ganhos mensais"
           value={formatCurrency(stats.monthly_earnings)}
@@ -314,50 +314,12 @@ const Dashboard = () => {
         />
       </div>
 
-      {/* Barra de Meta */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-lg font-semibold">Meta do Mês</h2>
-          <Button variant="ghost" size="icon" onClick={() => navigate('/settings')} title="Configurar metas">
-            <SettingsIcon className="h-5 w-5" />
-          </Button>
-        </div>
-        <div className="rounded-xl bg-gradient-to-br from-medical-teal/80 to-medical-blue/80 p-6 shadow-lg text-white relative">
-          {(!goal || goal.value <= 0) ? (
-            <div className="flex flex-col items-center gap-4 py-8">
-              <h3 className="text-2xl md:text-3xl font-bold tracking-tight">Defina uma meta</h3>
-              <span className="text-white/80 text-sm">Configure sua meta financeira para acompanhar seu progresso!</span>
-              <Button onClick={() => navigate('/settings')} className="bg-white text-medical-teal hover:bg-medical-teal hover:text-white font-semibold mt-2">Configurar meta</Button>
-            </div>
-          ) : (
-            <>
-              <div className="flex flex-col items-center gap-2 mb-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-base font-medium flex items-center gap-1">
-                    <span className="inline-block align-middle">🎯</span> Meta de {monthName.charAt(0).toUpperCase() + monthName.slice(1)}
-                    {goal?.custom && <span className="ml-2 px-2 py-0.5 rounded bg-white/20 text-xs font-semibold">Personalizada</span>}
-                  </span>
-                </div>
-                <h3 className="text-2xl md:text-3xl font-bold tracking-tight">VAMOS COMEÇAR!</h3>
-                <span className="text-white/80 text-sm">Força total este mês!</span>
-              </div>
-              <div className="flex justify-between text-sm mb-1">
-                <span>R$ {stats.monthly_earnings.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
-                <span>R$ {goal?.value?.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) || '0,00'}</span>
-              </div>
-              <Progress value={progress} />
-              <div className="flex flex-col items-center mt-2">
-                <span className="text-lg font-bold">{progress.toFixed(1)}%</span>
-                <span className="text-white/80 text-sm mt-1">
-                  {missing > 0
-                    ? <>Faltam apenas <span className="text-yellow-200 font-semibold">R$ {missing.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span> para conquistar sua meta! 💪</>
-                    : <>Meta atingida ou não definida!</>}
-                </span>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
+      <section className="mb-7 flex flex-col gap-4 border-y border-border py-5 sm:flex-row sm:items-center">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-secondary text-primary"><Target className="h-5 w-5" /></span>
+        <div className="sm:w-52"><h2 className="text-sm font-bold">Meta de {monthName}</h2><p className="mt-1 text-xs text-muted-foreground">{goal && goal.value > 0 ? `${formatCurrency(stats.monthly_earnings)} de ${formatCurrency(goal.value)}` : 'Nenhuma meta definida'}</p></div>
+        {goal && goal.value > 0 && <div className="min-w-0 flex-1"><div className="mb-2 flex justify-between text-xs"><span className="text-muted-foreground">{missing > 0 ? `${formatCurrency(missing)} para a meta` : 'Meta atingida'}</span><span className="font-semibold text-primary">{progress}%</span></div><Progress value={progress} className="h-1.5 bg-secondary" /></div>}
+        <Button variant="ghost" size="sm" className="sm:ml-auto" onClick={() => navigate('/settings')}><SettingsIcon className="h-4 w-4" />{goal && goal.value > 0 ? 'Ajustar meta' : 'Definir meta'}</Button>
+      </section>
 
       <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
         <div className="md:col-span-3">

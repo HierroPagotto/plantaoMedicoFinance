@@ -1,106 +1,111 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
-
+    --background: 150 12% 97%;
+    --foreground: 170 18% 16%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    --card-foreground: 170 18% 16%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 175 70% 29%;  /* MedSinc Teal */
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 120 27% 62%;  /* MedSinc Green */
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 175 52% 36%;  /* MedSinc Accent */
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 175 70% 29%;
-
+    --popover-foreground: 170 18% 16%;
+    --primary: 169 53% 27%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 151 31% 92%;
+    --secondary-foreground: 168 42% 27%;
+    --muted: 150 10% 94%;
+    --muted-foreground: 160 5% 47%;
+    --accent: 151 31% 92%;
+    --accent-foreground: 169 53% 27%;
+    --destructive: 3 66% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 10% 89%;
+    --input: 150 10% 86%;
+    --ring: 169 53% 27%;
+    --success: 153 43% 35%;
+    --success-soft: 151 36% 94%;
+    --warning: 26 68% 43%;
+    --warning-soft: 26 75% 95%;
+    --info: 210 51% 44%;
+    --info-soft: 210 60% 95%;
+    --lilac: 260 27% 49%;
+    --lilac-soft: 260 43% 96%;
+    --chart-1: 169 53% 33%;
+    --chart-2: 143 31% 73%;
+    --chart-3: 26 66% 66%;
+    --chart-4: 260 27% 59%;
     --radius: 0.5rem;
-
+    --qr-background: 0 0% 100%;
+    --qr-foreground: 0 0% 0%;
+    --shadow-soft: 0 2px 8px hsl(170 18% 16% / 0.025);
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 175 70% 29%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 175 70% 29%;
+    --sidebar-foreground: 160 8% 40%;
+    --sidebar-primary: 169 53% 27%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 151 31% 92%;
+    --sidebar-accent-foreground: 169 53% 27%;
+    --sidebar-border: 150 10% 89%;
+    --sidebar-ring: 169 53% 27%;
   }
-
   .dark {
-    --background: 220 14% 10%; /* preto/cinza escuro */
-    --foreground: 210 40% 98%; /* branco suave */
-
-    --card: 222 10% 14%; /* cinza escuro para cards */
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 10% 14%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 175 70% 29%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 120 27% 62%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 220 10% 18%; /* cinza mais escuro */
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 175 52% 36%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 220 10% 18%;
-    --input: 220 10% 18%;
-    --ring: 212.7 26.8% 83.9%;
-    
-    --sidebar-background: 220 14% 10%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 175 70% 29%;
-    --sidebar-primary-foreground: 210 40% 98%;
-    --sidebar-accent: 220 10% 18%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 220 10% 18%;
-    --sidebar-ring: 212.7 26.8% 83.9%;
+    --background: 165 9% 10%;
+    --foreground: 150 12% 94%;
+    --card: 165 9% 13%;
+    --card-foreground: 150 12% 94%;
+    --popover: 165 9% 13%;
+    --popover-foreground: 150 12% 94%;
+    --primary: 160 37% 64%;
+    --primary-foreground: 165 20% 12%;
+    --secondary: 162 19% 21%;
+    --secondary-foreground: 155 38% 79%;
+    --muted: 165 7% 18%;
+    --muted-foreground: 155 6% 66%;
+    --accent: 162 19% 21%;
+    --accent-foreground: 155 38% 79%;
+    --destructive: 3 67% 64%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 165 7% 23%;
+    --input: 165 7% 28%;
+    --ring: 160 37% 64%;
+    --success: 153 43% 67%;
+    --success-soft: 153 19% 19%;
+    --warning: 26 65% 70%;
+    --warning-soft: 26 21% 20%;
+    --info: 210 60% 72%;
+    --info-soft: 210 25% 20%;
+    --lilac: 260 50% 77%;
+    --lilac-soft: 260 18% 22%;
+    --chart-1: 160 37% 64%;
+    --chart-2: 143 31% 45%;
+    --chart-3: 26 66% 66%;
+    --chart-4: 260 37% 70%;
+    --sidebar-background: 165 9% 13%;
+    --sidebar-foreground: 155 6% 70%;
+    --sidebar-primary: 160 37% 64%;
+    --sidebar-primary-foreground: 165 20% 12%;
+    --sidebar-accent: 162 19% 21%;
+    --sidebar-accent-foreground: 155 38% 79%;
+    --sidebar-border: 165 7% 23%;
+    --sidebar-ring: 160 37% 64%;
   }
+  * { @apply border-border; letter-spacing: 0; }
+  body { @apply bg-background text-foreground font-sans; margin: 0; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: 'Manrope', 'DM Sans', sans-serif; }
+  button, input, select, textarea { font: inherit; }
+  ::selection { background: hsl(var(--secondary)); color: hsl(var(--primary)); }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
-}
-
-.chart-container {
-  width: 100%;
-  height: 100%;
-  min-height: 250px;
-}
+.app-workspace { --sidebar-width: 15rem !important; --sidebar-width-icon: 4rem !important; }
+.workspace-main > div > div > h1, .workspace-main h1 { font-weight: 700; }
+.chart-container { width: 100%; height: 100%; min-height: 250px; }
+.recharts-cartesian-axis-tick-value { fill: hsl(var(--muted-foreground)); font-size: 11px; }
+.recharts-default-tooltip { background: hsl(var(--popover)) !important; border-color: hsl(var(--border)) !important; border-radius: 6px; }
+.recharts-tooltip-label { color: hsl(var(--foreground)); }
+.workspace-main .recharts-wrapper { max-width: 100%; }
+.public-preview { animation: enter-workspace 350ms ease-out; }
+@keyframes enter-workspace { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
 
 @media print {
   @page {

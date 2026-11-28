@@ -75,11 +75,11 @@ type ApiShift = {
 };
 
 const statusConfig: Record<string, { label: string; color: string }> = {
-  scheduled: { label: 'Agendado', color: 'bg-blue-100 text-blue-800' },
-  completed: { label: 'Realizado', color: 'bg-green-100 text-green-800' },
-  paid: { label: 'Pago', color: 'bg-purple-100 text-purple-800' },
-  canceled: { label: 'Cancelado', color: 'bg-red-100 text-red-800' },
-  cancelled: { label: 'Cancelado', color: 'bg-red-100 text-red-800' },
+  scheduled: { label: 'Agendado', color: 'bg-info-soft text-info' },
+  completed: { label: 'Realizado', color: 'bg-success-soft text-success' },
+  paid: { label: 'Pago', color: 'bg-secondary text-primary' },
+  canceled: { label: 'Cancelado', color: 'bg-destructive/10 text-destructive' },
+  cancelled: { label: 'Cancelado', color: 'bg-destructive/10 text-destructive' },
 };
 
 const Shifts = () => {
@@ -234,7 +234,7 @@ const Shifts = () => {
     return (
       <AppShell>
         <div className="flex items-center justify-center h-64">
-          <p className="text-red-500">{error}</p>
+          <p className="text-destructive">{error}</p>
         </div>
       </AppShell>
     );
@@ -243,7 +243,7 @@ const Shifts = () => {
   return (
     <AppShell>
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <h1 className="text-2xl font-bold">Plantões</h1>
+        <div><p className="mb-2 text-[11px] font-medium text-primary">MINHA AGENDA</p><h1 className="text-3xl font-bold">Meus plantões</h1></div>
         <div className="flex items-center space-x-2">
           {selectedIds.length > 0 && (
             <Button variant="destructive" onClick={handleBulkDelete} disabled={deleting}>
@@ -258,12 +258,12 @@ const Shifts = () => {
         </div>
       </div>
 
-      <div className="bg-card border rounded-lg p-4 mb-6">
+      <div className="border-y border-border py-5 mb-6">
         <div className="flex items-center mb-4">
           <Filter className="mr-2 h-5 w-5 text-muted-foreground" />
           <h2 className="font-medium">Filtros</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/*<div className="space-y-2">
             <label className="text-sm font-medium">Status</label>
             <Select
